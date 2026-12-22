@@ -1,0 +1,34 @@
+# Progress
+
+## Phase 0 ? Complete
+
+Python 3.11.9 venv created. Installed and import-checked torch 2.16.0+cpu, gymnasium 1.4.0, pygame 2.6.1, numpy, pandas, scipy, matplotlib, imageio, pytest, ruff, and pyarrow. CUDA unavailable. Downloaded official FlyWire v783 `proofread_connections_783.feather` (852,022,274 bytes; SHA-256 recorded in connectome provenance).
+
+## Phase 1 ? Circuit extracted; awaiting checkpoint review
+
+Downloaded public neuron annotations, inspected connectivity schema, and extracted the thresholded sensory-to-descending path subgraph. See `data/processed/stats.json` and `documents/connectome_provenance.md`. Stop here for review before implementing Phase 2.
+
+## Phase 2 ? Implemented and verified; awaiting review
+
+- Added circuit loader, sparse recurrent `FlyWiredPolicy`, Dale constrained mode, random rewired control, dense parameter matched control, and parameter audit helper.
+- Added three policy tests covering hard mask preservation after an optimizer step, Dale signs and shapes, exact random edge/in-degree matching, and dense parameter tolerance.
+- Verification: `3 passed` in 7.16 seconds.
+- Paused here before Phase 3 as requested by the checkpoint sequence.
+
+## Phase 3 ? Implemented and validated; awaiting review
+
+- Added `FlySwatterEnv` with seeded arena dynamics, angular size and analytically derived angular expansion features split by left/right visual hemifield, four discrete actions, jump cooldown, strike/dodge/spam/sugar rewards, and RGB rendering.
+- Gymnasium `check_env` passed. Observation is float32 shape (8,), actions are discrete 0?3.
+- Paused here before Phase 4 per checkpoint sequence.
+
+## Phase 4 ? 300k-step run completed; results generated
+
+Three seeds (11, 22, 33), three model arms, 300,000 environment steps per arm/seed. Final evaluation and OOD metrics are in `results/ood_metrics.csv`; checkpoint files are saved per arm and seed. Plots are in `results/benchmark_plots.png` and `results/ood_generalization.png`. The current curve CSV contains final checkpoints only: the periodic reporting condition landed only at 300,000 with 4,096-step chunks, so this run does not provide a valid early sample-efficiency curve. Treat OOD fast-swatter results cautiously: all policies had zero dodge rate but 100% survival, indicating the current scenario generator may not create effective fast-threat encounters.
+
+## Phase 2?4 audit remediation (sanity checkpoint; not approved for full sweep)
+
+- Replaced dense masked recurrent parameters with edge-indexed trainable weights; raw tensor element and active trainable parameter counts are now separated. Input projection is masked to annotated LC4/LPLC2 sensory nodes, with all 8 channels routed only through these nodes. Random sparse uses identical edge count, target in-degree profile, and sensory-node budget. Dense sizing targets active rather than raw parameters.
+- Recurrent weights use per-target fan-in scaling. Dale init probe (K=4): hidden mean 0.001, std 0.265, saturation |h|>.95 = 0%; recurrent grad norm 0.00095, finite. Tests: 4 passed.
+- Fixed logging to threshold-triggered evaluation. One-seed sanity run: 50k steps per model, evaluation checkpoints every ~10k. Curve file currently holds these evaluations. Do not interpret as a full scientific result: returns are noisy/non-monotonic and action-use policies collapse in different ways.
+- Environment swatters now aim near the fly, have encounter tracking and swept segment collision detection. In 20 episode baselines, fast scenario random: 1.05 encounters, 35% squash, 783 mean survival steps; cruise: 1.20 encounters, 55% squash, 545 mean survival. Multi scenario random: 1.75 encounters, 65% squash, 425 mean survival; cruise: 1.85 encounters, 75% squash, 307 mean survival.
+- This is the required stop point. No full multi-seed rerun and no Phase 5 work.

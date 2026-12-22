@@ -1,0 +1,4 @@
+model,raw_tensor_elements,active_trainable_params,topology_edges,topology_sparsity,seed
+fly_wired,9115,8131,2992,0.984332535647147,11
+random_sparse,9115,8131,2992,0.984332535647147,11
+dense,8139,8139,0,0.0,11

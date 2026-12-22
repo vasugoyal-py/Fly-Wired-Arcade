@@ -1,0 +1,23 @@
+﻿"""Twenty-episode zero-learning and looming-heuristic calibration."""
+import sys,numpy as np
+sys.path.insert(0,'src')
+from fly_wired.envs.fly_swatter_env import FlySwatterEnv
+SCENARIOS={'normal':(.018,1),'fast':(.03,1),'multi':(.018,3)}
+def heuristic(o,ready):
+ size=max(o[0],o[1]); rate=max(o[2],o[3]); threat=size>.10 or rate>.012
+ if threat and ready:return 3
+ if o[0]+o[2]>o[1]+o[3]:return 2
+ if o[1]+o[3]>o[0]+o[2]:return 1
+ return 0
+for sc,(speed,count) in SCENARIOS.items():
+ for pol in ('random','cruise','left','heuristic'):
+  records=[]
+  for seed in range(25):
+   env=FlySwatterEnv(swatter_speed=speed,swatter_count=count); obs,_=env.reset(seed=seed); total=0
+   while True:
+    a=int(env.action_space.sample()) if pol=='random' else 0 if pol=='cruise' else 1 if pol=='left' else heuristic(obs,env.cooldown==0)
+    obs,r,t,tr,info=env.step(a); total+=r
+    if t or tr:break
+   records.append((info['encounters'],info['dodges'],info['squashed'],info['survival_steps'],total,info['jumps']))
+  print(sc,pol,np.mean(records,axis=0))
+
