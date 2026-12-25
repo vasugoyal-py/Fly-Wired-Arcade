@@ -30,12 +30,12 @@ def main():
    while done<a.steps:
     take=min(a.rollout,a.steps-done); batch,eps=collect(model,env,take,seed+done,cfg); episode_returns+=eps; loss=update(model,opt,batch,cfg); done+=take
     if done >= next_eval_step or done==a.steps:
-     ev=evaluate(model,seed+10000+done,a.eval_episodes,.85,1)
+     ev=evaluate(model,seed+10000+done,a.eval_episodes,.018,1)
      curves.append({'seed':seed,'model':name,'steps':done,**ev})
      while next_eval_step <= done: next_eval_step += a.eval_every
      print(f'{seed} {name} {done}/{a.steps} eval={ev}',flush=True)
    torch.save(model.state_dict(),out/f'{name}_seed{seed}.pt'); env.close()
-   for scenario,speed,count in [('normal',.045,1),('fast',.09,1),('multi',.045,3)]:
+   for scenario,speed,count in [('normal',.018,1),('fast',.03,1),('multi',.018,2)]:
     ev=evaluate(model,seed+20000+{'normal':0,'fast':100,'multi':200}[scenario],a.eval_episodes,speed,count)
     metrics.append({'seed':seed,'model':name,'scenario':scenario,'train_steps':done,**ev})
    del model,opt

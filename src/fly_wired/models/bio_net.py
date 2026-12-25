@@ -30,9 +30,8 @@ class FlyWiredPolicy(nn.Module):
     def forward(self,obs,state=None):
         if obs.dim()==1:obs=obs.unsqueeze(0)
         h=obs.new_zeros((obs.shape[0],self.adj_mask.shape[0])) if state is None else state
-        win=self.w_in(obs)*self.input_node_mask.T; weights=self.effective_edge_weights()
+        win=self.w_in(obs)*self.input_node_mask.T; weights=self.effective_weights()
         for _ in range(self.ticks):
-            messages=h[:,self.edge_source]*weights
-            rec=obs.new_zeros((obs.shape[0],self.adj_mask.shape[0])).index_add(1,self.edge_target,messages)
+            rec=F.linear(h,weights)
             h=.75*h+.25*torch.tanh(rec+win+self.bias)
         return self.actor(h),self.critic(h).squeeze(-1),h

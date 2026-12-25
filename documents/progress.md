@@ -32,3 +32,15 @@ Three seeds (11, 22, 33), three model arms, 300,000 environment steps per arm/se
 - Fixed logging to threshold-triggered evaluation. One-seed sanity run: 50k steps per model, evaluation checkpoints every ~10k. Curve file currently holds these evaluations. Do not interpret as a full scientific result: returns are noisy/non-monotonic and action-use policies collapse in different ways.
 - Environment swatters now aim near the fly, have encounter tracking and swept segment collision detection. In 20 episode baselines, fast scenario random: 1.05 encounters, 35% squash, 783 mean survival steps; cruise: 1.20 encounters, 55% squash, 545 mean survival. Multi scenario random: 1.75 encounters, 65% squash, 425 mean survival; cruise: 1.85 encounters, 75% squash, 307 mean survival.
 - This is the required stop point. No full multi-seed rerun and no Phase 5 work.
+
+
+## Accepted calibration and sanity run plan (2026-12-25)
+
+User accepted the current Normal/Fast/Multi environment calibration for the single-seed PPO sanity check. Physics limitation: the Giant Fiber jump instantaneously displaces the fly perpendicular to the nearest swatter trajectory; the swept collision test does not sweep the jump arc. All policy arms use the same environment. The connectome loader aggregates duplicate `(pre, post)` rows, reports 0 `MIXED` transmitter pairs, 2,992 unique edges, and 39,846 summed synapses.
+
+
+## Single-seed PPO sanity run completed (2026-12-25)
+
+One seed (11), 100,000 steps per architecture, 2,048 rollout chunks, 20 deterministic Normal evaluation episodes at ~20k checkpoints. Runtime: 708.4 seconds (11m 48s) for training/checkpoints; final 20-episode OOD evaluation and plotting took additional time. Dale's Law enabled on Fly-Wired. See `results/learning_curve_metrics.csv`, `results/ood_metrics.csv`, `results/parameter_audit.csv`, and `results/benchmark_plots.png`. CPU runtime estimate by linear scaling: ~35m 24s for three seeds and ~59m for five, excluding small setup/plot overhead.
+
+Final deterministic Normal action usage showed no Giant Fiber jump learning: Fly-Wired 0% jump, Random-Sparse 0%, Dense 0%. Evaluation was noisy and most arms still had high squash rates; no claim of robust learning or biological advantage is made.

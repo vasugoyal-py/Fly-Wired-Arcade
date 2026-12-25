@@ -9,7 +9,7 @@ from fly_wired.envs.fly_swatter_env import FlySwatterEnv
 from fly_wired.models.ppo import act
 root=Path(__file__).resolve().parents[1]; c=load_circuit(root/'data/processed'); rows=[]
 for name in ('fly_wired','random_sparse','dense'):
- for scenario,speed,count in (('normal',.045,1),('fast',.09,1),('multi',.045,3)):
+ for scenario,speed,count in (('normal',.018,1),('fast',.03,1),('multi',.018,2)):
   model=FlyWiredPolicy(c,dale=(name=='fly_wired')) if name=='fly_wired' else RandomSparsePolicy(c,seed=11) if name=='random_sparse' else DenseMLPPolicy(active_trainable_params(FlyWiredPolicy(c,dale=True)))
   model.load_state_dict(torch.load(root/'results'/f'{name}_seed11.pt',weights_only=True)); stats=[]
   for i in range(20):
