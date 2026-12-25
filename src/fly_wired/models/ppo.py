@@ -7,7 +7,7 @@ from torch.distributions import Categorical
 @dataclass
 class PPOConfig:
     lr: float=3e-4; gamma: float=0.99; gae_lambda: float=0.95; clip: float=0.2
-    value_coef: float=0.5; entropy_coef: float=0.01; epochs: int=4; minibatch: int=128; grad_clip: float=0.5
+    value_coef: float=0.5; entropy_coef: float=0.02; epochs: int=4; minibatch: int=128; grad_clip: float=0.5
 
 def act(model, obs, deterministic=False):
     with torch.no_grad():

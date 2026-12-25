@@ -51,3 +51,14 @@ Final deterministic Normal action usage showed no Giant Fiber jump learning: Fly
 Both prior evaluators reported `mean(dodges > 0 per episode)`, so values were quantized in increments of 1/episode_count. They now report the primary `dodge_rate = sum(dodges)/sum(encounters)` and a separately named `episode_dodge_rate`. The 100k seed-11 run was repeated with this metric. Runtime measured 523.54 seconds (8m 43.54s) for all three arms. Final normal event dodge rates: Fly-Wired 0.625, Random-Sparse 0.700, Dense 0.444. No arm selected Jump in Normal deterministic evaluation.
 
 Normal eye-ablation (zero LC4/LPLC2 channels) did not show a convincing sensory dependence: Fly-Wired true dodge rate 0.592 -> 0.568 and survival 186 -> 200 steps. This strongly suggests its current policy is mainly a fixed steering strategy, not a demonstrated visual escape policy. Random-Sparse and Dense also show no meaningful eye-ablation change. The results do not support starting the full sweep yet.
+
+
+## Dodge/action logging audit and paired eye ablation (2026-12-25)
+
+`evaluate_ood.py` previously reset its action counter inside the per-episode loop, so the saved `action_pct` represented only the final episode, not all 20. That explained the apparent 100% right/left behavior and invalid comparisons. It now accumulates action counts over all 30 fixed seeds. The earlier normal/blind metric difference itself is valid: same seed list and deterministic setup, with different actions caused by the visual ablation. A constant action-2 paired-seed test passes bit-identically. PPO `act()` passes no recurrent state, so each environment step initializes hidden state to zero; there is no hidden-state leakage, but the policy does not maintain cross-step recurrent memory.
+
+The eye ablation was rerun paired over seeds 7000?7029. Normal -> blind event dodge rate / mean survival / squash rate: Fly-Wired 0.707 -> 0.576 / 315 -> 178 / 0.767 -> 0.933; Random-Sparse 0.578 -> 0.400 / 171 -> 79 / 0.900 -> 1.000; Dense 0.517 -> 0.412 / 143 -> 80 / 0.967 -> 1.000. Visual channels matter for all three; the no-vision Dense policy also changes to 100% right.
+
+During active normal approaches (1,859 sampled observations; channels theta-left, theta-right, LC4-rate-left, LC4-rate-right, wall-left, wall-right, cooldown, sugar), min/mean/p95/max were recorded in the turn report. LC4 rate was scaled to make looming expansion visible. Reward values: +0.002 per survival step; +0.4 on clean pass, +1.0 if the swatter was marked jump-evasive; -0.005 for an unprovoked jump or cooldown jump request when threat <=0.08; no such penalty while threat >0.08; -1.0 squash; +0.1 sugar.
+
+A corrected seed-11 run used 100,000 steps/model, rollout 2,048, 20 eval episodes/checkpoint, and entropy coefficient 0.02. Runtime was 784.45 seconds. See metric CSVs and `sanity_runtime_seconds.txt`. No multi-seed sweep was run.

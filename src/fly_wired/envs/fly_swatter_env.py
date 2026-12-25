@@ -1,4 +1,4 @@
-"""Dense repeated looming-threat dodge task with swept collision detection."""
+﻿"""Dense repeated looming-threat dodge task with swept collision detection."""
 import math
 import numpy as np
 import gymnasium as gym
@@ -19,14 +19,14 @@ class FlySwatterEnv(gym.Env):
         lead=self.fly+self.np_random.uniform(2,5)*np.array([math.cos(self.heading),math.sin(self.heading)])*.018
         if self.np_random.random()<.25: lead+=self.np_random.normal(0,.12,2)
         vec=lead-origin; vec/=np.linalg.norm(vec)+1e-9
-        return {"pos":origin,"vel":vec*min(self.swatter_speed,.12),"radius":.025,"active":True,"near":False,"counted":False,"last_distance":float(np.linalg.norm(origin-self.fly))}
+        return {"pos":origin,"vel":vec*min(self.swatter_speed,.12),"radius":.025,"active":True,"near":False,"counted":False,"jump_evasive":False,"last_distance":float(np.linalg.norm(origin-self.fly))}
     def _observe(self):
         th=np.zeros(2); rate=np.zeros(2)
         for s in self.swatters:
             if not s['active']:continue
             rel=s['pos']-self.fly; d=max(np.linalg.norm(rel),.015); eye=0 if rel[0]<0 else 1; r=s['radius']
             th[eye]=max(th[eye],min(2*np.arctan(r/d)/(np.pi/2),1))
-            rate[eye]=max(rate[eye],min(max(0,-np.dot(rel,s['vel'])/d)*2*r/(d*d+r*r)/2,1))
+            rate[eye]=max(rate[eye],min(max(0,-np.dot(rel,s['vel'])/d)*2*r/(d*d+r*r)/0.02,1))
         wall_l=1-min(self.fly[0]/.5,1); wall_r=1-min((1-self.fly[0])/.5,1)
         sugar=0 if self.sugar is None else max(0,1-np.linalg.norm(self.sugar-self.fly)/.5)
         return np.array([*th,*rate,wall_l,wall_r,self.cooldown/self.jump_cooldown_max,sugar],np.float32)
@@ -49,8 +49,11 @@ class FlySwatterEnv(gym.Env):
                 direction/=np.linalg.norm(direction)+1e-9
                 away=self.fly-threatener['pos']; away/=np.linalg.norm(away)+1e-9
                 if np.dot(direction,away)<0:direction=-direction
-            self.fly+=direction*.18; rew+=.02 if threat>.08 else -.01
-        elif action==3:rew-=.015
+            self.fly+=direction*.18; rew+=.02 if threat>.08 else -.005
+            if threat>.08:
+                for sw in self.swatters:
+                    if sw['active'] and np.linalg.norm(sw['pos']-self.fly)<.30: sw['jump_evasive']=True
+        elif action==3 and threat<=.08:rew-=.005
         self.fly+=np.array([math.cos(self.heading),math.sin(self.heading)])*.022
         # Soft wall response: clamp position and turn inward instead of pinning against an edge.
         if self.fly[0]<.03 or self.fly[0]>.97:self.heading=math.pi-self.heading
@@ -68,7 +71,7 @@ class FlySwatterEnv(gym.Env):
                     s['near']=True; s['counted']=True; self.encounters+=1
                 # Award a dodge only after closest approach, once the projectile is receding clear of the strike zone.
                 if s['near'] and d>s['last_distance'] and d>self.strike_radius+s['radius']+.02:
-                    s['active']=False; self.dodges+=1; rew+=1.0 if action==3 else .4
+                    s['active']=False; self.dodges+=1; rew+=1.0 if s['jump_evasive'] else .4
                 s['last_distance']=d
                 if np.any(s['pos']<-.15) or np.any(s['pos']>1.15):s['active']=False
         if self.enable_sugar and self.sugar is not None and np.linalg.norm(self.sugar-self.fly)<.07:rew+=.1; self.sugar=self.np_random.uniform(.15,.85,2)
@@ -77,3 +80,4 @@ class FlySwatterEnv(gym.Env):
     def render(self):
         im=np.full((256,256,3),245,np.uint8); x,y=(self.fly*255).astype(int); im[max(0,y-3):y+4,max(0,x-3):x+4]=[30,100,220]; return im
     def close(self):pass
+
