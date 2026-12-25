@@ -44,3 +44,10 @@ User accepted the current Normal/Fast/Multi environment calibration for the sing
 One seed (11), 100,000 steps per architecture, 2,048 rollout chunks, 20 deterministic Normal evaluation episodes at ~20k checkpoints. Runtime: 708.4 seconds (11m 48s) for training/checkpoints; final 20-episode OOD evaluation and plotting took additional time. Dale's Law enabled on Fly-Wired. See `results/learning_curve_metrics.csv`, `results/ood_metrics.csv`, `results/parameter_audit.csv`, and `results/benchmark_plots.png`. CPU runtime estimate by linear scaling: ~35m 24s for three seeds and ~59m for five, excluding small setup/plot overhead.
 
 Final deterministic Normal action usage showed no Giant Fiber jump learning: Fly-Wired 0% jump, Random-Sparse 0%, Dense 0%. Evaluation was noisy and most arms still had high squash rates; no claim of robust learning or biological advantage is made.
+
+
+## Dodge metric audit and corrected one-seed report
+
+Both prior evaluators reported `mean(dodges > 0 per episode)`, so values were quantized in increments of 1/episode_count. They now report the primary `dodge_rate = sum(dodges)/sum(encounters)` and a separately named `episode_dodge_rate`. The 100k seed-11 run was repeated with this metric. Runtime measured 523.54 seconds (8m 43.54s) for all three arms. Final normal event dodge rates: Fly-Wired 0.625, Random-Sparse 0.700, Dense 0.444. No arm selected Jump in Normal deterministic evaluation.
+
+Normal eye-ablation (zero LC4/LPLC2 channels) did not show a convincing sensory dependence: Fly-Wired true dodge rate 0.592 -> 0.568 and survival 186 -> 200 steps. This strongly suggests its current policy is mainly a fixed steering strategy, not a demonstrated visual escape policy. Random-Sparse and Dense also show no meaningful eye-ablation change. The results do not support starting the full sweep yet.

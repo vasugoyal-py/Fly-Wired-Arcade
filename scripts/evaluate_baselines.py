@@ -10,15 +10,16 @@ def heuristic(o,ready):
  if o[1]+o[3]>o[0]+o[2]:return 1
  return 0
 for sc,(speed,count,radius) in SCENARIOS.items():
- for pol in ('random','cruise','left','heuristic'):
+ for pol in ('random','cruise','left','right','heuristic'):
   records=[]
-  for seed in range(30):
+  for seed in range(50):
    env=FlySwatterEnv(swatter_speed=speed,swatter_count=count,strike_radius=radius); obs,_=env.reset(seed=seed); total=0
    while True:
-    a=int(env.action_space.sample()) if pol=='random' else 0 if pol=='cruise' else 1 if pol=='left' else heuristic(obs,env.cooldown==0)
+    a=int(env.action_space.sample()) if pol=='random' else 0 if pol=='cruise' else 1 if pol=='left' else 2 if pol=='right' else heuristic(obs,env.cooldown==0)
     obs,r,t,tr,info=env.step(a); total+=r
     if t or tr:break
    records.append((info['encounters'],info['dodges'],info['squashed'],info['survival_steps'],total,info['jumps']))
-  print(sc,pol,np.mean(records,axis=0))
+  m=np.mean(records,axis=0); print(sc,pol,{'encounters':m[0],'dodges':m[1],'dodge_rate':m[1]/max(1,m[0]),'squash_rate':m[2],'survival':m[3],'return':m[4],'jumps':m[5]})
+
 
 

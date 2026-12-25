@@ -17,7 +17,7 @@ def evaluate(model,seed,episodes,speed,count):
             a,_,_=act(model,obs,True); obs,r,t,tr,info=env.step(a); ret+=r
             if t or tr: break
         out.append((ret,info['dodges'],info['survival_steps'],info['squashed'],info['encounters']))
-    return {'return':float(np.mean([x[0] for x in out])),'dodge_rate':float(np.mean([x[1]>0 for x in out])),'survival':float(np.mean([x[2] for x in out])),'squash_rate':float(np.mean([x[3] for x in out])),'mean_encounters':float(np.mean([x[4] for x in out]))}
+    return {'return':float(np.mean([x[0] for x in out])),'dodge_rate':float(sum(x[1] for x in out)/max(1,sum(x[4] for x in out))),'episode_dodge_rate':float(np.mean([x[1]>0 for x in out])),'survival':float(np.mean([x[2] for x in out])),'squash_rate':float(np.mean([x[3] for x in out])),'mean_encounters':float(np.mean([x[4] for x in out]))}
 
 def main():
  p=argparse.ArgumentParser(); p.add_argument('--steps',type=int,default=100000); p.add_argument('--seeds',type=int,nargs='+',default=[11,22,33]); p.add_argument('--eval-episodes',type=int,default=20); p.add_argument('--rollout',type=int,default=2048); p.add_argument('--eval-every',type=int,default=20000); a=p.parse_args()
