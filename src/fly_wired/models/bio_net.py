@@ -4,6 +4,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+
 class FlyWiredPolicy(nn.Module):
     def __init__(self,circuit,obs_dim=8,action_dim=4,ticks=4,dale=False):
         super().__init__(); self.ticks=ticks; self.dale=dale; n=circuit.n_neurons

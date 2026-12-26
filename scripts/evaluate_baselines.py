@@ -1,8 +1,13 @@
 """Evaluate fixed-seed zero-learning baselines on the benchmark seed set."""
-import sys,csv,numpy as np
+import csv
+import sys
 from pathlib import Path
+
+import numpy as np
+
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from fly_wired.envs.fly_swatter_env import FlySwatterEnv
+
 root=Path(__file__).resolve().parents[1]; seeds=list(range(7000,7030)); scenarios={'normal':(.018,1,.065),'fast':(.03,1,.10),'multi':(.018,2,.08)}
 def heuristic(o,ready):
  size=max(o[0],o[1]); rate=max(o[2],o[3]); threat=size>.10 or rate>.012

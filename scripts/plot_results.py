@@ -1,6 +1,11 @@
 """Publication-style aggregate benchmark plots."""
 from pathlib import Path
-import pandas as pd, numpy as np, matplotlib.pyplot as plt, networkx as nx
+
+import matplotlib.pyplot as plt
+import networkx as nx
+import numpy as np
+import pandas as pd
+
 root=Path(__file__).resolve().parents[1]; out=root/'results'; out.mkdir(exist_ok=True)
 curves=pd.read_csv(out/'learning_curve_metrics.csv'); ood=pd.read_csv(out/'ood_metrics.csv'); eye=pd.read_csv(out/'eye_ablation_metrics.csv'); base=pd.read_csv(out/'baseline_metrics.csv')
 models=['fly_wired','random_sparse','dense']; labels=['Fly-Wired','Random-Sparse','Dense MLP']; colors=['#2878B5','#E07A24','#4A9B68']

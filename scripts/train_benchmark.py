@@ -1,13 +1,25 @@
 """Matched chunked PPO benchmark with shared fixed evaluation seeds."""
-import argparse,csv,sys,json
+import argparse
+import csv
+import json
+import sys
 from pathlib import Path
-import numpy as np, torch
+
+import numpy as np
+import torch
+
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"))
+from fly_wired.connectome.baselines import (
+ DenseMLPPolicy,
+ RandomSparsePolicy,
+ active_trainable_params,
+ parameter_audit,
+)
 from fly_wired.connectome.circuit import load_circuit
-from fly_wired.connectome.baselines import RandomSparsePolicy,DenseMLPPolicy,parameter_audit,active_trainable_params
-from fly_wired.models.bio_net import FlyWiredPolicy
-from fly_wired.models.ppo import PPOConfig,collect,update,act
 from fly_wired.envs.fly_swatter_env import FlySwatterEnv
+from fly_wired.models.bio_net import FlyWiredPolicy
+from fly_wired.models.ppo import PPOConfig, act, collect, update
+
 EVAL_SEEDS=list(range(7000,7030))
 def evaluate(model,seeds,speed,count):
  rows=[]; acts=np.zeros(4)

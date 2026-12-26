@@ -1,10 +1,16 @@
 ﻿import sys
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import torch
+
+from fly_wired.connectome.baselines import (
+    DenseMLPPolicy,
+    RandomSparsePolicy,
+    active_trainable_params,
+)
 from fly_wired.connectome.circuit import load_circuit
 from fly_wired.models.bio_net import FlyWiredPolicy
-from fly_wired.connectome.baselines import DenseMLPPolicy, RandomSparsePolicy, parameter_audit, active_trainable_params
 
 DATA=Path(__file__).resolve().parents[1]/"data"/"processed"
 

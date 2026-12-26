@@ -1,8 +1,11 @@
 import sys
 from pathlib import Path
+
 import numpy as np
+
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from fly_wired.envs.fly_swatter_env import FlySwatterEnv
+
 
 def trace(seed,action):
     env=FlySwatterEnv(swatter_speed=.018); obs,_=env.reset(seed=seed); out=[]

@@ -1,8 +1,10 @@
 """Small custom PPO trainer shared by every policy architecture."""
 from dataclasses import dataclass
+
 import numpy as np
 import torch
 from torch.distributions import Categorical
+
 
 @dataclass
 class PPOConfig:
@@ -34,14 +36,14 @@ def update(model, optimizer, batch, config):
 def collect(model,env,steps,seed,config,device='cpu'):
     obs,_=env.reset(seed=seed); rows=[]; episode_returns=[]; ep=0
     for _ in range(steps):
-        action,value,logp=act(model,obs); nxt,reward,term,trunc,info=env.step(action)
+        action,value,logp=act(model,obs); nxt,reward,term,trunc,_info=env.step(action)
         rows.append((obs.copy(),action,logp,reward,value,term or trunc)); ep+=reward; obs=nxt
         if term or trunc:
             episode_returns.append(ep); obs,_=env.reset(); ep=0
     with torch.no_grad(): next_value=float(model(torch.as_tensor(obs,dtype=torch.float32))[1].item())
     adv=np.zeros(len(rows),dtype=np.float32); gae=0.0
     for i in range(len(rows)-1,-1,-1):
-        o,a,lp,r,v,done=rows[i]; nv=next_value if i==len(rows)-1 else rows[i+1][4]
+        _,_,_,r,v,done=rows[i]; nv=next_value if i==len(rows)-1 else rows[i+1][4]
         delta=r+config.gamma*nv*(not done)-v; gae=delta+config.gamma*config.gae_lambda*(not done)*gae; adv[i]=gae
     returns=adv+np.array([x[4] for x in rows],dtype=np.float32)
     tensors=(torch.tensor(np.stack([x[0] for x in rows]),dtype=torch.float32),torch.tensor([x[1] for x in rows]),torch.tensor([x[2] for x in rows]),torch.tensor(returns),torch.tensor(adv))

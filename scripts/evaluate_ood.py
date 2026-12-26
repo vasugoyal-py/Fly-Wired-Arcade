@@ -1,12 +1,22 @@
 """OOD and paired eye-ablation evaluation for every final checkpoint."""
+import csv
+import sys
 from pathlib import Path
-import sys,csv,numpy as np,torch
+
+import numpy as np
+import torch
+
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
+from fly_wired.connectome.baselines import (
+ DenseMLPPolicy,
+ RandomSparsePolicy,
+ active_trainable_params,
+)
 from fly_wired.connectome.circuit import load_circuit
-from fly_wired.models.bio_net import FlyWiredPolicy
-from fly_wired.connectome.baselines import RandomSparsePolicy,DenseMLPPolicy,active_trainable_params
 from fly_wired.envs.fly_swatter_env import FlySwatterEnv
+from fly_wired.models.bio_net import FlyWiredPolicy
 from fly_wired.models.ppo import act
+
 root=Path(__file__).resolve().parents[1]; c=load_circuit(root/'data/processed'); seeds=[11,22,33]; eval_seeds=list(range(7000,7030)); rows=[]; eye=[]
 for seed in seeds:
  for name in ('fly_wired','random_sparse','dense'):

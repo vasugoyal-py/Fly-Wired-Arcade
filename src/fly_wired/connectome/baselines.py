@@ -1,8 +1,11 @@
 """Matched sparse and dense policy controls plus parameter accounting."""
-import numpy as np, torch
+import numpy as np
+import torch
 from torch import nn
-from .circuit import Circuit
+
 from ..models.bio_net import FlyWiredPolicy
+from .circuit import Circuit
+
 
 class RandomSparsePolicy(FlyWiredPolicy):
     def __init__(self,circuit,obs_dim=8,action_dim=4,ticks=4,seed=0,dale=False):

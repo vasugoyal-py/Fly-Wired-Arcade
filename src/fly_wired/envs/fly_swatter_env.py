@@ -1,11 +1,14 @@
 ﻿"""Dense repeated looming-threat dodge task with swept collision detection."""
 import math
-import numpy as np
+from typing import ClassVar
+
 import gymnasium as gym
+import numpy as np
 from gymnasium import spaces
 
+
 class FlySwatterEnv(gym.Env):
-    metadata={"render_modes":["rgb_array"],"render_fps":30}
+    metadata: ClassVar[dict] = {"render_modes":["rgb_array"],"render_fps":30}
     def __init__(self,render_mode=None,max_steps=500,swatter_speed=0.018,swatter_count=1,enable_sugar=False,strike_radius=.065,spawn_interval=70):
         super().__init__(); self.render_mode=render_mode; self.max_steps=max_steps; self.swatter_speed=swatter_speed; self.swatter_count=swatter_count; self.enable_sugar=enable_sugar; self.strike_radius=strike_radius; self.spawn_interval=spawn_interval
         self.action_space=spaces.Discrete(4); self.observation_space=spaces.Box(0,1,(8,),dtype=np.float32); self.jump_cooldown_max=25; self.reset()
