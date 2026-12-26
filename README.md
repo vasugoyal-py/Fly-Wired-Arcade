@@ -1,7 +1,9 @@
 # Fly-Wired Arcade
 
+[![Live Interactive Demo](https://img.shields.io/badge/Live_Demo-Play_in_Browser-249bf0?style=for-the-badge)](https://vasugoyal-py.github.io/Fly-Wired-Arcade/)
+
 **A FlyWire-constrained neural policy learns to dodge looming swatters.**<br>
-An end-to-end ML and computational neuroscience project: real FAFB v783 circuit extraction, matched sparse and dense PPO controls, paired visual ablations, and a live synchronized arcade.
+An end-to-end ML and computational neuroscience project: real FAFB v783 circuit extraction, matched sparse and dense PPO controls, paired visual ablations, a live synchronized Pygame arcade, and an interactive browser demo running the real exported PyTorch weights in JavaScript.
 
 ![Fly-Wired Arcade three-model showdown](results/showdown.gif)
 
@@ -97,8 +99,9 @@ python scripts/plot_results.py
 # Interactive synchronized arcade (run from repository root)
 python scripts/play_arcade.py --seed 11
 
-# Headless loopable GIF export, plus tests
+# Headless loopable GIF export, web asset export, plus tests
 python scripts/record_showdown.py
+python scripts/export_web_assets.py
 pytest
 ruff check .
 ```
@@ -116,7 +119,8 @@ The checked-in showdown GIF uses the **seed 11** final checkpoints. Seed 11 was 
 ## Repository map
 
 - `src/fly_wired/`: connectome models, PPO, environment, and arcade viewer.
-- `scripts/`: benchmark, evaluation, plot, and showcase commands.
+- `docs/`: static GitHub Pages / Netlify interactive browser demo running real exported PyTorch weights in pure JS.
+- `scripts/`: benchmark, evaluation, plot, export, and showcase commands.
 - `documents/`: architecture, provenance, and progress notes.
 - `data/processed/`: compact extracted circuit files.
 - `results/`: reproducible CSV metrics, aggregate plots, and showcase GIF.

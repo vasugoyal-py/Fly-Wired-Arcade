@@ -1,0 +1,625 @@
+{
+  "steps_per_arm_seed": 100000,
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "n_eval_seeds": 30,
+  "eval_seed_range": [
+    7000,
+    7029
+  ],
+  "ppo": {
+    "lr": 0.0003,
+    "rollout": 2048,
+    "minibatch": 128,
+    "epochs": 4,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip": 0.2,
+    "entropy_coef": 0.02,
+    "value_coef": 0.5,
+    "grad_clip": 0.5
+  },
+  "circuit": {
+    "n_neurons": 437,
+    "n_edges": 2992,
+    "total_synapses": 39846,
+    "sparsity_pct": 98.43,
+    "roles": {
+      "sensory": 314,
+      "interneuron": 109,
+      "descending": 14
+    },
+    "lc4_count": 104,
+    "lplc2_count": 210,
+    "interneuron_count": 109,
+    "descending_count": 14,
+    "raw_stats": {
+      "source": "FlyWire FAFB v783, Zenodo record 10676866",
+      "annotation_source": "flyconnectome/flywire_annotations Supplemental_file1_neuron_annotations.tsv",
+      "threshold_syn_count": 5,
+      "sensory_cells": 314,
+      "descending_cells": 14,
+      "interneurons": 109,
+      "neurons": 437,
+      "edges": 3214,
+      "possible_directed_edges": 190532,
+      "sparsity": 0.9831314424873512,
+      "synapse_count_sum": 39846,
+      "edge_nt_class_counts": {
+        "ACH": 3039,
+        "INHIBITORY": 175
+      },
+      "cell_type_counts": {
+        "LPLC2": 210,
+        "LC4": 104,
+        "LMa2": 5,
+        "PVLP151": 4,
+        "PVLP024": 4,
+        "PVLP122b": 4,
+        "Li24": 4,
+        "PVLP021": 3,
+        "CB3114": 3,
+        "DNa02": 2,
+        "DNp71": 2,
+        "PVLP022": 2,
+        "LT61b": 2,
+        "DNp09": 2,
+        "PVLP017": 2,
+        "DNp02": 2,
+        "PVLP074": 2,
+        "LC14a1": 2,
+        "DNp06": 2,
+        "CL323a": 2,
+        "DNg40": 2,
+        "DNp11": 2,
+        "PVLP141": 2,
+        "PVLP130": 2,
+        "PLP029": 2,
+        "DNp04": 2,
+        "PVLP120": 2,
+        "LPLC4": 2,
+        "PVLP019": 2,
+        "LHAD1g1": 2,
+        "PVLP011": 2,
+        "CB3513b": 2,
+        "DNa01": 2,
+        "CB3513a": 2,
+        "AVLP396": 2,
+        "PVLP137": 2,
+        "LTe20": 2,
+        "AVLP370a": 2,
+        "PVLP015": 2,
+        "DNp103": 2,
+        "PVLP076": 2,
+        "PVLP010": 2,
+        "DNp01": 2,
+        "LMa1": 2,
+        "AVLP429": 1,
+        "SAD064": 1,
+        "WED116": 1,
+        "PVLP100": 1,
+        "PVLP027": 1,
+        "DNp70": 1,
+        "CB3201": 1,
+        "CL323b": 1,
+        "LT60": 1,
+        "CB3400": 1,
+        "CB1958": 1,
+        "PVLP123c": 1,
+        "AVLP080": 1,
+        "CB1498": 1,
+        "CB0352": 1,
+        "CB3544": 1,
+        "PVLP123b": 1,
+        "CB2305": 1,
+        "PS181": 1,
+        "CB3707": 1,
+        "AVLP500": 1,
+        "AMMC-A1": 1,
+        "AVLP016": 1,
+        "PLP163": 1,
+        "AVLP259": 1,
+        "Li33": 1
+      },
+      "side_counts": {
+        "left": 229,
+        "right": 208
+      }
+    }
+  },
+  "parameter_audit": {
+    "fly_wired": {
+      "raw_tensor_elements": 9115,
+      "active_trainable_params": 8131,
+      "topology_edges": 2992,
+      "topology_sparsity": 0.984332535647147
+    },
+    "random_sparse": {
+      "raw_tensor_elements": 9115,
+      "active_trainable_params": 8131,
+      "topology_edges": 2992,
+      "topology_sparsity": 0.984332535647147
+    },
+    "dense": {
+      "raw_tensor_elements": 8139,
+      "active_trainable_params": 8139,
+      "topology_edges": 0,
+      "topology_sparsity": 0.0
+    }
+  },
+  "ood": {
+    "normal": {
+      "fly_wired": {
+        "return": {
+          "mean": 0.4671777777777717,
+          "std": 0.40931493760690635
+        },
+        "dodge_rate": {
+          "mean": 0.6551776785373488,
+          "std": 0.058732803500122555
+        },
+        "squash_rate": {
+          "mean": 0.8333333333333334,
+          "std": 0.11547005383792514
+        },
+        "survival": {
+          "mean": 260.9222222222222,
+          "std": 71.11059722036539
+        },
+        "encounters": {
+          "mean": 2.466666666666667,
+          "std": 0.23333333333333342
+        },
+        "jump_pct": {
+          "mean": 12.71747596635852,
+          "std": 9.235721357164623
+        }
+      },
+      "random_sparse": {
+        "return": {
+          "mean": 0.11844444444443958,
+          "std": 0.22717844511732432
+        },
+        "dodge_rate": {
+          "mean": 0.5737319292123629,
+          "std": 0.04626834720130874
+        },
+        "squash_rate": {
+          "mean": 0.9,
+          "std": 0.033333333333333326
+        },
+        "survival": {
+          "mean": 188.44444444444446,
+          "std": 44.43460029868283
+        },
+        "encounters": {
+          "mean": 2.1222222222222222,
+          "std": 0.1503083250940965
+        },
+        "jump_pct": {
+          "mean": 6.281887852793164,
+          "std": 3.2109341249512404
+        }
+      },
+      "dense": {
+        "return": {
+          "mean": -0.0778888888888936,
+          "std": 0.21352587491743863
+        },
+        "dodge_rate": {
+          "mean": 0.5556895012118893,
+          "std": 0.049918616331279544
+        },
+        "squash_rate": {
+          "mean": 0.9444444444444445,
+          "std": 0.06938886664887108
+        },
+        "survival": {
+          "mean": 152.61111111111111,
+          "std": 14.006043669047264
+        },
+        "encounters": {
+          "mean": 2.1333333333333333,
+          "std": 0.12018504251546633
+        },
+        "jump_pct": {
+          "mean": 1.139720036197203,
+          "std": 0.8265784287067609
+        }
+      }
+    },
+    "fast": {
+      "fly_wired": {
+        "return": {
+          "mean": 0.16762222222221757,
+          "std": 0.12919650121394816
+        },
+        "dodge_rate": {
+          "mean": 0.6035536602700783,
+          "std": 0.023443817582395873
+        },
+        "squash_rate": {
+          "mean": 0.9111111111111111,
+          "std": 0.03849001794597504
+        },
+        "survival": {
+          "mean": 189.19999999999996,
+          "std": 27.29633675056051
+        },
+        "encounters": {
+          "mean": 2.3000000000000003,
+          "std": 0.05773502691896263
+        },
+        "jump_pct": {
+          "mean": 12.629993516266042,
+          "std": 9.188797506429855
+        }
+      },
+      "random_sparse": {
+        "return": {
+          "mean": 0.06301111111110619,
+          "std": 0.41846841156947506
+        },
+        "dodge_rate": {
+          "mean": 0.5267061178825885,
+          "std": 0.14851473326375692
+        },
+        "squash_rate": {
+          "mean": 0.9222222222222222,
+          "std": 0.03849001794597504
+        },
+        "survival": {
+          "mean": 183.36666666666665,
+          "std": 56.46486616570618
+        },
+        "encounters": {
+          "mean": 2.077777777777778,
+          "std": 0.510265000142446
+        },
+        "jump_pct": {
+          "mean": 6.068755499621421,
+          "std": 2.8076579355978506
+        }
+      },
+      "dense": {
+        "return": {
+          "mean": -0.38046666666666756,
+          "std": 0.44356394503310664
+        },
+        "dodge_rate": {
+          "mean": 0.39504316346421603,
+          "std": 0.13352606691612867
+        },
+        "squash_rate": {
+          "mean": 0.9444444444444445,
+          "std": 0.06938886664887108
+        },
+        "survival": {
+          "mean": 132.65555555555557,
+          "std": 96.24039538418212
+        },
+        "encounters": {
+          "mean": 1.5999999999999999,
+          "std": 0.264575131106459
+        },
+        "jump_pct": {
+          "mean": 1.7250177943414517,
+          "std": 1.4972941389671879
+        }
+      }
+    },
+    "multi": {
+      "fly_wired": {
+        "return": {
+          "mean": 0.15389999999999462,
+          "std": 0.3950712973628901
+        },
+        "dodge_rate": {
+          "mean": 0.5854534820570665,
+          "std": 0.10063772112241667
+        },
+        "squash_rate": {
+          "mean": 0.9888888888888889,
+          "std": 0.01924500897298752
+        },
+        "survival": {
+          "mean": 129.8111111111111,
+          "std": 37.882879940582555
+        },
+        "encounters": {
+          "mean": 2.8777777777777778,
+          "std": 0.4233901974057256
+        },
+        "jump_pct": {
+          "mean": 19.594583074312926,
+          "std": 13.063203389373697
+        }
+      },
+      "random_sparse": {
+        "return": {
+          "mean": -0.0022555555555587303,
+          "std": 0.3951624143358042
+        },
+        "dodge_rate": {
+          "mean": 0.5353396603396603,
+          "std": 0.10813919045328435
+        },
+        "squash_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "survival": {
+          "mean": 111.56666666666666,
+          "std": 37.002447366506864
+        },
+        "encounters": {
+          "mean": 2.611111111111111,
+          "std": 0.6466437567533981
+        },
+        "jump_pct": {
+          "mean": 11.453393908460777,
+          "std": 6.432533619004011
+        }
+      },
+      "dense": {
+        "return": {
+          "mean": -0.04908888888889279,
+          "std": 0.11390413773253406
+        },
+        "dodge_rate": {
+          "mean": 0.5383436213991769,
+          "std": 0.007934940484708056
+        },
+        "squash_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "survival": {
+          "mean": 103.78888888888889,
+          "std": 17.12744170211241
+        },
+        "encounters": {
+          "mean": 2.6222222222222222,
+          "std": 0.10715167512214398
+        },
+        "jump_pct": {
+          "mean": 5.49283421156989,
+          "std": 4.888801217354968
+        }
+      }
+    }
+  },
+  "eye_ablation": {
+    "fly_wired": {
+      "normal": {
+        "return": {
+          "mean": 0.4671777777777717,
+          "std": 0.40931493760690635
+        },
+        "dodge_rate": {
+          "mean": 0.6551776785373488,
+          "std": 0.058732803500122555
+        },
+        "squash_rate": {
+          "mean": 0.8333333333333334,
+          "std": 0.11547005383792514
+        },
+        "survival": {
+          "mean": 260.9222222222222,
+          "std": 71.11059722036539
+        }
+      },
+      "blindfolded": {
+        "return": {
+          "mean": -0.22570000000000176,
+          "std": 0.2912005208328664
+        },
+        "dodge_rate": {
+          "mean": 0.5015878869834246,
+          "std": 0.08310950131603281
+        },
+        "squash_rate": {
+          "mean": 0.9555555555555556,
+          "std": 0.03849001794597504
+        },
+        "survival": {
+          "mean": 159.56666666666666,
+          "std": 72.55125391366055
+        }
+      }
+    },
+    "random_sparse": {
+      "normal": {
+        "return": {
+          "mean": 0.11844444444443958,
+          "std": 0.22717844511732432
+        },
+        "dodge_rate": {
+          "mean": 0.5737319292123629,
+          "std": 0.04626834720130874
+        },
+        "squash_rate": {
+          "mean": 0.9,
+          "std": 0.033333333333333326
+        },
+        "survival": {
+          "mean": 188.44444444444446,
+          "std": 44.43460029868283
+        }
+      },
+      "blindfolded": {
+        "return": {
+          "mean": -0.5658000000000003,
+          "std": 0.008544783984006162
+        },
+        "dodge_rate": {
+          "mean": 0.407843137254902,
+          "std": 0.006792356108113221
+        },
+        "squash_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "survival": {
+          "mean": 79.32222222222221,
+          "std": 0.4233901974057261
+        }
+      }
+    },
+    "dense": {
+      "normal": {
+        "return": {
+          "mean": -0.0778888888888936,
+          "std": 0.21352587491743863
+        },
+        "dodge_rate": {
+          "mean": 0.5556895012118893,
+          "std": 0.049918616331279544
+        },
+        "squash_rate": {
+          "mean": 0.9444444444444445,
+          "std": 0.06938886664887108
+        },
+        "survival": {
+          "mean": 152.61111111111111,
+          "std": 14.006043669047264
+        }
+      },
+      "blindfolded": {
+        "return": {
+          "mean": -0.5707333333333335,
+          "std": 0.008544783984006162
+        },
+        "dodge_rate": {
+          "mean": 0.40392156862745104,
+          "std": 0.00679235610811322
+        },
+        "squash_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "survival": {
+          "mean": 79.07777777777777,
+          "std": 0.42339019740572614
+        }
+      }
+    }
+  },
+  "baselines": {
+    "normal": {
+      "random": {
+        "return": 0.3375333333333289,
+        "dodge_rate": 0.6571428571428571,
+        "squash_rate": 0.7666666666666667,
+        "survival": 246.76666666666668,
+        "encounters": 2.3333333333333335
+      },
+      "cruise": {
+        "return": -0.7408666666666665,
+        "dodge_rate": 0.23076923076923078,
+        "squash_rate": 1.0,
+        "survival": 69.56666666666666,
+        "encounters": 1.3
+      },
+      "left": {
+        "return": -0.5756666666666667,
+        "dodge_rate": 0.4,
+        "squash_rate": 1.0,
+        "survival": 78.83333333333333,
+        "encounters": 1.6666666666666667
+      },
+      "right": {
+        "return": -0.5608666666666672,
+        "dodge_rate": 0.4117647058823529,
+        "squash_rate": 1.0,
+        "survival": 79.56666666666666,
+        "encounters": 1.7
+      },
+      "heuristic": {
+        "return": 0.4213999999999956,
+        "dodge_rate": 0.6338028169014085,
+        "squash_rate": 0.8666666666666667,
+        "survival": 250.03333333333333,
+        "encounters": 2.3666666666666667
+      }
+    },
+    "fast": {
+      "random": {
+        "return": -0.4096999999999992,
+        "dodge_rate": 0.40816326530612246,
+        "squash_rate": 0.9666666666666667,
+        "survival": 147.9,
+        "encounters": 1.6333333333333333
+      },
+      "cruise": {
+        "return": -0.7176666666666665,
+        "dodge_rate": 0.21052631578947367,
+        "squash_rate": 1.0,
+        "survival": 87.83333333333333,
+        "encounters": 1.2666666666666666
+      },
+      "left": {
+        "return": -0.9275333333333333,
+        "dodge_rate": 0.0625,
+        "squash_rate": 1.0,
+        "survival": 22.9,
+        "encounters": 1.0666666666666667
+      },
+      "right": {
+        "return": -0.8554666666666666,
+        "dodge_rate": 0.16666666666666666,
+        "squash_rate": 1.0,
+        "survival": 32.266666666666666,
+        "encounters": 1.2
+      },
+      "heuristic": {
+        "return": 0.44719999999999493,
+        "dodge_rate": 0.6351351351351351,
+        "squash_rate": 0.8666666666666667,
+        "survival": 230.6,
+        "encounters": 2.466666666666667
+      }
+    },
+    "multi": {
+      "random": {
+        "return": -0.30293333333333294,
+        "dodge_rate": 0.4857142857142857,
+        "squash_rate": 1.0,
+        "survival": 112.7,
+        "encounters": 2.3333333333333335
+      },
+      "cruise": {
+        "return": -0.8636666666666669,
+        "dodge_rate": 0.18333333333333332,
+        "squash_rate": 1.0,
+        "survival": 44.833333333333336,
+        "encounters": 2.0
+      },
+      "left": {
+        "return": -0.7029333333333334,
+        "dodge_rate": 0.3333333333333333,
+        "squash_rate": 1.0,
+        "survival": 38.53333333333333,
+        "encounters": 1.9
+      },
+      "right": {
+        "return": -0.5062666666666669,
+        "dodge_rate": 0.4507042253521127,
+        "squash_rate": 1.0,
+        "survival": 50.2,
+        "encounters": 2.3666666666666667
+      },
+      "heuristic": {
+        "return": 0.48003333333332854,
+        "dodge_rate": 0.6914893617021277,
+        "squash_rate": 0.9666666666666667,
+        "survival": 150.1,
+        "encounters": 3.1333333333333333
+      }
+    }
+  },
+  "js_parity_max_abs_diff": 3.921196771727864e-07
+}

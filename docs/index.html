@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fly-Wired Arcade | Live FlyWire v783 Looming-Escape Demo</title>
+  <meta name="description" content="Real Drosophila FlyWire FAFB v783 looming-escape circuit trained with PPO and running live in your browser against parameter-matched controls." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badges">
+        <span class="badge badge-cyan">FlyWire FAFB v783</span>
+        <span class="badge badge-green">437 Neurons | 2,992 Edges</span>
+        <span class="badge badge-amber">98.43% Sparse</span>
+        <span class="badge badge-rose">Real PyTorch Weights in JS</span>
+      </div>
+      <h1>Fly-Wired Arcade</h1>
+      <p class="subtitle">
+        A real <em>Drosophila</em> looming-escape connectome constrained to <strong>8,131 active parameters</strong> learns to dodge approaching swatters — running live side-by-side against parameter-matched Random-Sparse and Dense MLP controls directly in your browser.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#arcade">Play Live Demo</a>
+        <a class="btn btn-ghost" href="#results">Scientific Results</a>
+        <a class="btn btn-ghost" href="https://github.com/vasugoyal-py/Fly-Wired-Arcade" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="arcade" class="section">
+      <div class="controls-card">
+        <div class="control-group">
+          <button id="btn-play" class="ctrl-btn active" type="button">Pause</button>
+          <button id="btn-slow" class="ctrl-btn" type="button">Slow-Mo</button>
+          <button id="btn-restart" class="ctrl-btn" type="button">Restart</button>
+        </div>
+
+        <div class="control-group">
+          <label class="ctrl-label" for="sel-scenario">Scenario</label>
+          <select id="sel-scenario" class="ctrl-select">
+            <option value="normal">Normal (speed 0.018, 1x)</option>
+            <option value="fast">Fast OOD (speed 0.030, 1x)</option>
+            <option value="multi">Multi OOD (speed 0.018, 2x)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label class="ctrl-label" for="sel-seed">Checkpoint</label>
+          <select id="sel-seed" class="ctrl-select">
+            <option value="11">Seed 11 (median)</option>
+            <option value="22">Seed 22</option>
+            <option value="33">Seed 33</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <button id="btn-blind" class="ctrl-btn" type="button" title="Zero LC4/LPLC2 looming vision channels">Blindfold: OFF</button>
+          <button id="btn-sugar" class="ctrl-btn" type="button" title="Toggle bonus sugar drops">Sugar: OFF</button>
+        </div>
+      </div>
+
+      <div class="hint-row">
+        <span id="load-status" class="status-pill">Loading exported PyTorch weights...</span>
+        <span class="hint-text">Tip: <strong>Click anywhere inside any arena</strong> to launch an aimed swatter at all 3 flies simultaneously. Keys: <kbd>Space</kbd> pause, <kbd>S</kbd> slow, <kbd>R</kbd> restart, <kbd>B</kbd> blindfold, <kbd>G</kbd> sugar.</span>
+      </div>
+
+      <div class="panels-grid">
+        <!-- Fly-Wired -->
+        <article class="panel-card panel-fly" data-model="fly_wired">
+          <div class="panel-head">
+            <div class="panel-title-wrap">
+              <span class="stripe stripe-fly"></span>
+              <div>
+                <h2>Fly-Wired</h2>
+                <p class="panel-meta">8,131 active params | 98.43% sparse | Dale ON</p>
+              </div>
+            </div>
+            <span class="status-badge badge-alive" id="badge-fly_wired">ALIVE</span>
+          </div>
+          <div class="arena-wrap">
+            <canvas id="canvas-fly_wired" class="arena-canvas" width="420" height="320" aria-label="Fly-Wired Arena"></canvas>
+          </div>
+          <div class="telemetry" id="stats-fly_wired">
+            <div><span class="t-label">Step</span><span class="t-val">0/500</span></div>
+            <div><span class="t-label">Dodges</span><span class="t-val">0/0</span></div>
+            <div><span class="t-label">Jumps</span><span class="t-val">0</span></div>
+            <div><span class="t-label">Return</span><span class="t-val">+0.00</span></div>
+          </div>
+          <div class="viz-box brain-box">
+            <div class="viz-head">
+              <span>LIVE BRAIN ACTIVITY | LC4 / LPLC2 -&gt; Inter. -&gt; DNs</span>
+              <span id="gf-flash" class="gf-flash">GF JUMP!</span>
+            </div>
+            <canvas id="canvas-brain" class="brain-canvas" width="420" height="128" aria-label="Fly-Wired Live Brain Activity"></canvas>
+          </div>
+        </article>
+
+        <!-- Random-Sparse -->
+        <article class="panel-card panel-rand" data-model="random_sparse">
+          <div class="panel-head">
+            <div class="panel-title-wrap">
+              <span class="stripe stripe-rand"></span>
+              <div>
+                <h2>Random-Sparse</h2>
+                <p class="panel-meta">8,131 active params | 98.43% sparse | rewired</p>
+              </div>
+            </div>
+            <span class="status-badge badge-alive" id="badge-random_sparse">ALIVE</span>
+          </div>
+          <div class="arena-wrap">
+            <canvas id="canvas-random_sparse" class="arena-canvas" width="420" height="320" aria-label="Random-Sparse Arena"></canvas>
+          </div>
+          <div class="telemetry" id="stats-random_sparse">
+            <div><span class="t-label">Step</span><span class="t-val">0/500</span></div>
+            <div><span class="t-label">Dodges</span><span class="t-val">0/0</span></div>
+            <div><span class="t-label">Jumps</span><span class="t-val">0</span></div>
+            <div><span class="t-label">Return</span><span class="t-val">+0.00</span></div>
+          </div>
+          <div class="viz-box probs-box">
+            <div class="viz-head">
+              <span>POLICY ACTION PROBS</span>
+              <span class="last-action" id="act-random_sparse">last: -</span>
+            </div>
+            <div class="prob-rows" id="probs-random_sparse"></div>
+          </div>
+        </article>
+
+        <!-- Dense MLP -->
+        <article class="panel-card panel-dense" data-model="dense">
+          <div class="panel-head">
+            <div class="panel-title-wrap">
+              <span class="stripe stripe-dense"></span>
+              <div>
+                <h2>Dense MLP</h2>
+                <p class="panel-meta">8,139 active params | dense 2-layer Tanh</p>
+              </div>
+            </div>
+            <span class="status-badge badge-alive" id="badge-dense">ALIVE</span>
+          </div>
+          <div class="arena-wrap">
+            <canvas id="canvas-dense" class="arena-canvas" width="420" height="320" aria-label="Dense MLP Arena"></canvas>
+          </div>
+          <div class="telemetry" id="stats-dense">
+            <div><span class="t-label">Step</span><span class="t-val">0/500</span></div>
+            <div><span class="t-label">Dodges</span><span class="t-val">0/0</span></div>
+            <div><span class="t-label">Jumps</span><span class="t-val">0</span></div>
+            <div><span class="t-label">Return</span><span class="t-val">+0.00</span></div>
+          </div>
+          <div class="viz-box probs-box">
+            <div class="viz-head">
+              <span>POLICY ACTION PROBS</span>
+              <span class="last-action" id="act-dense">last: -</span>
+            </div>
+            <div class="prob-rows" id="probs-dense"></div>
+          </div>
+        </article>
+      </div>
+
+      <p class="footnote">
+        All three policies run exact JavaScript forward passes of the exported PyTorch checkpoints (verified below). Swatter spawns use a synchronized deterministic JS PRNG so all three models face identical trajectories per episode and on every user-launched swatter. Display bars for interneurons and DNs use per-layer scaling alongside exact raw <code>|h|</code> peak readouts because 4-tick leaky damping attenuates multi-hop magnitudes.
+      </p>
+    </section>
+
+    <section id="results" class="section">
+      <h2 class="section-title">Scientific Benchmark Results</h2>
+      <p class="section-lead">
+        All metrics below are loaded directly from <code>assets/results_summary.json</code> (exported verbatim from verified CSV logs). Three training seeds (11, 22, 33), 100,000 PPO steps per model and seed, evaluated on the same 30 fixed seeds (7000–7029).
+      </p>
+
+      <div class="kpi-grid" id="kpi-grid">
+        <div class="kpi-card"><div class="kpi-num">437</div><div class="kpi-label">Real FlyWire Neurons</div><div class="kpi-sub">104 LC4 | 210 LPLC2 | 109 IN | 14 DN</div></div>
+        <div class="kpi-card"><div class="kpi-num">2,992</div><div class="kpi-label">Directed Edges</div><div class="kpi-sub">39,846 summed synapses</div></div>
+        <div class="kpi-card"><div class="kpi-num">98.43%</div><div class="kpi-label">Connectome Sparsity</div><div class="kpi-sub">Dale's Law: ACH +1, INH -1</div></div>
+        <div class="kpi-card"><div class="kpi-num">8,131 vs 8,139</div><div class="kpi-label">Active Trainable Params</div><div class="kpi-sub">Within 0.1% capacity match</div></div>
+        <div class="kpi-card"><div class="kpi-num" id="kpi-parity">—</div><div class="kpi-label">JS vs PyTorch Max Diff</div><div class="kpi-sub">Verified logit parity across 3 seeds</div></div>
+      </div>
+
+      <div class="tables-grid">
+        <div class="table-card">
+          <h3>Normal Scenario (In-Distribution)</h3>
+          <div class="table-scroll"><table id="tbl-normal"></table></div>
+        </div>
+        <div class="table-card">
+          <h3>Fast Swatters (OOD: speed 0.030)</h3>
+          <div class="table-scroll"><table id="tbl-fast"></table></div>
+        </div>
+        <div class="table-card">
+          <h3>Multi-Swatter Waves (OOD: 2x simultaneous)</h3>
+          <div class="table-scroll"><table id="tbl-multi"></table></div>
+        </div>
+        <div class="table-card">
+          <h3>Paired Eye Ablation (LC4 / LPLC2 = 0)</h3>
+          <div class="table-scroll"><table id="tbl-eye"></table></div>
+        </div>
+      </div>
+
+      <div class="callout-honest">
+        <strong>Honest Scientific Interpretation &amp; Limitations</strong>
+        <ul>
+          <li>Across the 3 training seeds, Fly-Wired achieves the highest <em>mean</em> return, event dodge rate, survival steps, and Giant Fiber jump usage in all three scenarios — and tighter Fast OOD event-dodge variance (&plusmn;2.3 pp vs &plusmn;14.9 pp / &plusmn;13.4 pp). However, <strong>n=3 is small and &plusmn;SD bands overlap</strong> on several outcomes, so these results show a promising repeatable trend rather than conclusive statistical significance.</li>
+          <li><strong>Stateless across steps:</strong> hidden activity resets to <code>h&#8320; = 0</code> at each environment step, with 4 internal recurrent ticks per step (no cross-step working memory).</li>
+          <li><strong>Stylized task physics:</strong> Giant Fiber Jump is modeled as an instantaneous lateral displacement; the jump arc is not swept for collision (shared identically across all three arms).</li>
+          <li><strong>Extraction note:</strong> <code>syn_count &gt;= 5</code> was applied per neuropil row before summing duplicate <code>(pre, post)</code> pairs (0 MIXED transmitter pairs found).</li>
+        </ul>
+      </div>
+
+      <h2 class="section-title plots-heading">Benchmark Plots &amp; Connectome Diagram</h2>
+      <div class="plots-grid">
+        <figure class="plot-card">
+          <img src="assets/learning_curves.png" alt="Learning curves mean plus/minus SD across 3 seeds" loading="lazy" />
+          <figcaption><strong>Learning Curves:</strong> Mean &plusmn; SD return, event dodge rate, and survival steps across 3 seeds (30 shared Normal eval seeds).</figcaption>
+        </figure>
+        <figure class="plot-card">
+          <img src="assets/ood_generalization.png" alt="OOD generalization bar chart" loading="lazy" />
+          <figcaption><strong>OOD Generalization:</strong> Normal vs Fast (0.030) vs Multi (2x swatters) event dodge rate and survival.</figcaption>
+        </figure>
+        <figure class="plot-card">
+          <img src="assets/eye_ablation.png" alt="Paired eye ablation plot" loading="lazy" />
+          <figcaption><strong>Paired Eye Ablation:</strong> Zeroing LC4 / LPLC2 channels drops performance across every model on the same 30 seeds.</figcaption>
+        </figure>
+        <figure class="plot-card">
+          <img src="assets/connectome_circuit.png" alt="Extracted FlyWire looming circuit diagram" loading="lazy" />
+          <figcaption><strong>FlyWire v783 Circuit:</strong> Real LC4 / LPLC2 &rarr; interneuron &rarr; descending neuron (DNp01+) wiring colored by neurotransmitter sign.</figcaption>
+        </figure>
+      </div>
+
+      <div class="table-card baseline-card">
+        <h3>Zero-Learning Baselines (30 Fixed Seeds)</h3>
+        <div class="table-scroll"><table id="tbl-baselines"></table></div>
+      </div>
+
+      <div class="citations-card">
+        <h3>References</h3>
+        <ul>
+          <li>Dorkenwald, S. et al. (2024). &ldquo;Neuronal wiring diagram of an adult brain.&rdquo; <em>Nature</em> 634, 124&ndash;132.</li>
+          <li>Schlegel, P. et al. (2024). &ldquo;Whole-brain annotation and multi-connectome cell typing of Drosophila.&rdquo; <em>Nature</em> 634, 139&ndash;152.</li>
+          <li>Eckstein, N. et al. (2024). &ldquo;Neurotransmitter classification from electron microscopy images at synaptic resolution.&rdquo; <em>Cell</em> 187, 2574&ndash;2594.</li>
+          <li>Ache, J. M. et al. (2019). &ldquo;Neural Basis for Looming Size and Velocity Encoding in the Drosophila Giant Fiber Escape Pathway.&rdquo; <em>Current Biology</em> 29, 1073&ndash;1081.e4.</li>
+          <li>Lappalainen, J. K. et al. (2024). &ldquo;Connectome-constrained networks predict neural activity across the fly visual system.&rdquo; <em>Nature</em> 634.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      Built from real FlyWire FAFB v783 connectome data (Zenodo 10676866 &amp; <code>flyconnectome/flywire_annotations</code>).
+      <a href="https://github.com/vasugoyal-py/Fly-Wired-Arcade" target="_blank" rel="noopener">View Source on GitHub</a>
+    </p>
+  </footer>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <img id="lightbox-img" src="" alt="Expanded plot" />
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
